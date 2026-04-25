@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAG Exam Workbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #faf8f4;
+  --cream: #f3efe7;
+  --paper: #ffffff;
+  --ink: #1a1714;
+  --muted: #7a7168;
+  --rule: #e8e2d8;
+  --m2: #2d5a3d;
+  --m2bg: #edf7f1;
+  --m2rule: #a8d4b8;
+  --m6: #1e3a6e;
+  --m6bg: #eef3fc;
+  --m6rule: #a0b8e8;
+  --m10: #6b2d1e;
+  --m10bg: #fdf0ee;
+  --m10rule: #e8b4a8;
+  --tag2: #d4edda;
+  --tag6: #d1e4f5;
+  --tag10: #f5d9d4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ---- HEADER ---- */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px; right: -40px; bottom: -20px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(255,255,255,0.015) 30px,
+    rgba(255,255,255,0.015) 60px
+  );
+  pointer-events: none;
+}
+
+.site-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.site-header .sub {
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 1.5rem;
+}
+
+.score-bar {
+  display: inline-flex;
+  gap: 1.5rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 30px;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.score-bar span { opacity: 0.7; }
+.score-bar strong { color: #f0c060; font-weight: 500; }
+
+/* ---- NAV TABS ---- */
+.unit-nav {
+  display: flex;
+  overflow-x: auto;
+  background: var(--cream);
+  border-bottom: 2px solid var(--rule);
+  padding: 0 1rem;
+  gap: 0;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.unit-nav::-webkit-scrollbar { display: none; }
+
+.unit-tab {
+  padding: 0.9rem 1.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+  user-select: none;
+  margin-bottom: -2px;
+}
+
+.unit-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+.unit-tab:hover:not(.active) { color: var(--ink); }
+
+/* ---- CONTENT ---- */
+.main-content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+.unit-section { display: none; }
+.unit-section.active { display: block; }
+
+.unit-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  margin-top: 1.5rem;
+}
+
+.unit-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---- MARK SECTION LABELS ---- */
+.mark-section {
+  margin-bottom: 2.5rem;
+}
+
+.mark-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+}
+
+.mark-label.m2 { background: var(--tag2); color: var(--m2); }
+.mark-label.m6 { background: var(--tag6); color: var(--m6); }
+.mark-label.m10 { background: var(--tag10); color: var(--m10); }
+
+/* ---- QUESTION CARD ---- */
+.q-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.q-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.q-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 1.6rem;
+  margin-top: -0.1rem;
+}
+
+.q-text {
+  flex: 1;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.q-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 10px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.q-tag.m2 { background: var(--tag2); color: var(--m2); }
+.q-tag.m6 { background: var(--tag6); color: var(--m6); }
+.q-tag.m10 { background: var(--tag10); color: var(--m10); }
+
+.q-chevron {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.q-card.open .q-chevron { transform: rotate(180deg); }
+
+/* ---- ANSWER ---- */
+.q-answer {
+  display: none;
+  padding: 0 1.2rem 1.2rem 3.8rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #3a3530;
+}
+
+.q-card.open .q-answer { display: block; }
+
+.q-answer .a-divider {
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 1rem;
+}
+
+.q-answer p { margin-bottom: 0.7rem; }
+.q-answer p:last-child { margin-bottom: 0; }
+
+.q-answer strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.q-answer ul, .q-answer ol {
+  padding-left: 1.3rem;
+  margin-bottom: 0.7rem;
+}
+
+.q-answer li { margin-bottom: 0.35rem; }
+
+.q-answer .answer-head {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0.8rem 0 0.4rem;
+  border-left: 3px solid var(--rule);
+  padding-left: 0.6rem;
+}
+
+.m2-card .q-answer .answer-head { border-left-color: var(--m2rule); }
+.m6-card .q-answer .answer-head { border-left-color: var(--m6rule); }
+.m10-card .q-answer .answer-head { border-left-color: var(--m10rule); }
+
+.hint-box {
+  background: #fffbf0;
+  border: 1px solid #f0d890;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  color: #7a6020;
+  margin-top: 0.8rem;
+}
+
+.hint-box::before { content: '💡 '; }
+
+/* ---- PROGRESS ---- */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.8rem 1rem;
+  background: var(--cream);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.progress-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s;
+}
+
+.expand-btn {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 15px;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: 'Outfit', sans-serif;
+  transition: border-color 0.2s;
+}
+
+.expand-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ---- PREVIOUS QP BADGE ---- */
+.prev-qp-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 0.1rem 0.45rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="sub">Mount Carmel College · VI Sem · B.A. Double Major</div>
+  <h1>CAG Exam Workbook</h1>
+  <div style="margin-bottom:1rem; font-size:0.82rem; opacity:0.55;">Counselling Across Groups · 60 Marks</div>
+  <div class="score-bar">
+    <span>Part A: <strong>5×2 = 10</strong></span>
+    <span>Part B: <strong>5×6 = 30</strong></span>
+    <span>Part C: <strong>2×10 = 20</strong></span>
+  </div>
+</div>
+
+<nav class="unit-nav">
+  <div class="unit-tab active" onclick="showUnit('u1')">Unit I — Groups & Ethics</div>
+  <div class="unit-tab" onclick="showUnit('u2')">Unit II — Special Groups</div>
+  <div class="unit-tab" onclick="showUnit('u3')">Unit III — Addictions</div>
+  <div class="unit-tab" onclick="showUnit('u4')">Unit IV — Testing & Assessment</div>
+</nav>
+
+<div class="main-content">
+
+<!-- ==================== UNIT I ==================== -->
+<div class="unit-section active" id="u1">
+  <div class="unit-heading">Unit I — Introduction to Group Counselling & Ethics</div>
+  <div class="unit-desc">13 hours · Group types, operational practices, ethics, Mental Health Act 2017</div>
+
+  <div class="progress-row">
+    <span id="u1-prog-text">0 / 11 revealed</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="u1-prog-bar"></div></div>
+    <button class="expand-btn" onclick="expandAll('u1')">Reveal All</button>
+  </div>
+
+  <!-- 2 mark -->
+  <div class="mark-section">
+    <div class="mark-label m2">● 2 Mark Questions</div>
+
+    <div class="q-card m2-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">Differentiate between ethics and morals. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Ethics</strong> are rules prescribed by social systems and professional standards — they guide conduct between counsellors and clients (e.g., ACA Code of Ethics). They are externally defined.</p>
+        <p><strong>Morals</strong> are individual principles that define personal beliefs about right and wrong — words like "good," "bad," "ought," "should." They are internally held.</p>
+        <p>Key distinction: Ethics are professional and collective; morals are personal and individual. What is legal is not always ethical, and what is moral is not always encoded in law.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">List two advantages of group counselling. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <ul>
+          <li><strong>Spreads the counsellor's effect:</strong> One counsellor helps multiple people simultaneously, preserving effectiveness while reaching more clients.</li>
+          <li><strong>Peer acceptance:</strong> Ideas and suggestions from peers are often more readily accepted than those from authority figures; members develop social relationships and emotional bonds.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">Define group counselling. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>According to <strong>Gazda</strong>, group counselling is "a dynamic interpersonal process focusing on conscious thought and behaviours and involving the therapy functions of permissiveness, orientation to reality, catharsis, and mutual trust, caring, understanding and support."</p>
+        <p>It is conducted in a small group through sharing of personal concerns, and is essentially <em>preventive</em> in nature — problem-centred and feeling-oriented, aimed at growth and adjustment.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What is the difference between T-groups and therapy groups?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <ul>
+          <li>T-groups deal with <strong>conscious and preconscious behaviour</strong>; therapy groups address unconscious motivation.</li>
+          <li>T-groups assume members are <strong>well</strong>; therapy groups treat deeper personality problems.</li>
+          <li>T-groups focus on <strong>present behaviour</strong> and its consequences; therapy groups may explore genetic/past causes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">What is confidentiality in counselling? How is it different from privileged communication?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Confidentiality</strong> is an <em>ethical</em> concept — a professional duty that information shared by a client must not be revealed to others without consent.</p>
+        <p><strong>Privileged communication</strong> is a <em>legal</em> concept — it protects the client from having their private communications disclosed in court proceedings.</p>
+        <p>Simply: confidentiality = ethical responsibility; privileged communication = legal protection.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 mark -->
+  <div class="mark-section">
+    <div class="mark-label m6">● 6 Mark Questions</div>
+
+    <div class="q-card m6-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">What are some of the ethical principles of counselling? <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>There are six core ethical principles in counselling:</p>
+        <div class="answer-head">1. Confidentiality</div>
+        <p>Counsellors must protect information shared by clients. It is an ethical responsibility; clients must be informed about its limits (e.g., harm to self/others).</p>
+        <div class="answer-head">2. Autonomy</div>
+        <p>Respecting the client's right to self-governance and self-determination. Counsellors must not manipulate clients against their will. Clients are ends in themselves.</p>
+        <div class="answer-head">3. Beneficence</div>
+        <p>Acting in the best interest of the client — providing services based on training and experience, and continuing professional development.</p>
+        <div class="answer-head">4. Non-maleficence</div>
+        <p>Avoiding harm — no sexual, financial, or emotional exploitation. The counsellor must not take financial favours or exploit the client's vulnerability.</p>
+        <div class="answer-head">5. Justice</div>
+        <p>Providing fair, impartial service to all clients regardless of gender, religion, caste, class, sexual orientation, etc.</p>
+        <div class="answer-head">6. Self-Respect</div>
+        <p>Fostering the practitioner's own self-knowledge, self-care, and professional development. Seeking personal counselling when needed.</p>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">Briefly describe the different types of groups in counselling. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">1. T-Groups (Training Groups)</div>
+        <p>Formulated in 1947 by the National Training Laboratory. Unstructured group of 10–12; members learn to recognize the effect they have on others. Focus on present behaviour, not unconscious motivation. Three features: learning laboratory, learning how to learn, emphasis on immediate feelings.</p>
+        <div class="answer-head">2. Personal Growth / Encounter Groups</div>
+        <p>8–12 members, often led by trained psychotherapists. Goal: facilitate personal growth, increased sensitivity, greater self-awareness. Focus on member interactions within the group.</p>
+        <div class="answer-head">3. Family Group Consultation</div>
+        <p>3–4 families (~20 individuals) meet weekly with 3–4 counsellors. First hour: all together; second hour: adults and children split. Goal: improve communication, reduce distortion, clarify roles.</p>
+        <div class="answer-head">4. Group Therapy</div>
+        <p>For more seriously disturbed individuals; treats deeper personality problems. Led by psychiatrists, clinical psychologists, or counsellors. Therapeutic aim, permissive therapist role, direct attack on personal problems.</p>
+        <div class="answer-head">5. Special Therapy Groups</div>
+        <p>Not created by therapists — e.g., Alcoholics Anonymous. Reflect loss of confidence in professional treatment; laypeople creating new social institutions.</p>
+        <div class="answer-head">6. Marathon Groups</div>
+        <p>Continuous sessions of 15–20 hours. Members thoroughly explore views about themselves and others. Focus on authentic, self-responsible behaviour through confrontation and acceptance.</p>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Explain the operational practices of group counselling (selecting members, size, length, relationship).</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Selecting Members</div>
+        <p>Members need not have similar problems — variety enriches experience. Exclude: very aggressive, extremely shy, seriously maladjusted individuals, and close friends/relatives. Counsellor should interview each candidate. Members must want help and be willing to talk.</p>
+        <div class="answer-head">Size</div>
+        <p>Typically 6–12 members. As size increases, individual attention dilutes and members tend to depend more on the counsellor rather than each other.</p>
+        <div class="answer-head">Length & Frequency</div>
+        <p>Adults: 1–1.5 hours. Children: 30–45 minutes. One session per week (or two). More than 2–3 hours/week leads to declining productivity. Time between sessions allows reflection.</p>
+        <div class="answer-head">Closed vs Continuous Groups</div>
+        <p>Closed: fixed membership from start. Continuous/open: allows new members to join anytime, but this creates communication and acceptance challenges.</p>
+        <div class="answer-head">Developing the Relationship</div>
+        <p>Counsellor establishes ground rules, explains roles, emphasises confidentiality. Encourages deep listening, helping others talk, confronting, and planning. Both counsellor and members share responsibility for a therapeutic climate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 mark -->
+  <div class="mark-section">
+    <div class="mark-label m10">● 10 Mark Questions</div>
+
+    <div class="q-card m10-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">Give a detailed account of the rights of an individual under the Mental Health Care Act, 2017. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>The <strong>Mental Health Care Act, 2017</strong> was passed on 7 April 2017 and came into force on 7 July 2018, superseding the Mental Health Act 1987. It is described as a 'pro-right' document for Persons with Mental Illness (PMI).</p>
+        <div class="answer-head">1. Right to Make an Advance Directive</div>
+        <p>PMI can specify in advance how they should (or should not) be treated for their mental illness. They may also appoint a nominee to act on their behalf in treatment decisions.</p>
+        <div class="answer-head">2. Right to Access Healthcare Services</div>
+        <p>PMI have the right to government-funded mental health services — affordable, good quality, non-discriminatory (no discrimination on gender, sex, religion, caste, class, sexual orientation). Services must be geographically accessible; if unavailable in the PMI's district, government must bear costs elsewhere.</p>
+        <div class="answer-head">3. Right to Free Healthcare Services</div>
+        <p>Persons below poverty line, homeless, or destitute can avail mental health services free of cost at government-run establishments. All medicines on the Essential Drug List must be available free.</p>
+        <div class="answer-head">4. Right to Live in a Community</div>
+        <p>Government must enable PMI to live within the community with family. Cannot be secluded from society. If abandoned by family, government provides aid. Mothers of children under 3 cannot be separated from their child solely due to mental illness (unless there is risk of harm).</p>
+        <div class="answer-head">5. Right to Protection from Cruel, Inhuman & Degrading Treatment</div>
+        <p>Rooted in Article 21 of the Constitution (right to dignity). PMI must be protected from cruel treatment in any health establishment. Right to a safe, hygienic, private environment.</p>
+        <div class="answer-head">6. Right Against Prohibited Treatment</div>
+        <p>Electroconvulsive therapy (ECT) is completely prohibited for children. For adults, ECT requires muscle relaxants and anaesthesia as precautions.</p>
+        <div class="answer-head">7. Right to Equality and Non-discrimination</div>
+        <p>PMI must be treated equally to physically ill patients for emergency/ambulance services. No discrimination on any basis including gender, religion, caste, sexual orientation, or disability.</p>
+        <div class="answer-head">8. Right to Information</div>
+        <p>Every PMI has the right to know the provisions under which they are admitted, the treatment plan and its side effects — communicated in an understandable language.</p>
+        <div class="answer-head">9. Right to Confidentiality</div>
+        <p>Details of mental illness and treatment are protected under confidentiality, including digitally stored information. Exceptions: preventing harm, public safety. Information can be shared with nominated representative and treating professionals.</p>
+        <div class="answer-head">10. Right to Legal Aid and Complaint</div>
+        <p>Based on Article 39A (free legal aid). PMI can seek legal aid to exercise rights under the Act, must be informed of this right, and can complain about deficiencies in mental health services.</p>
+        <div class="hint-box">Remember: 10 rights — advance directive, access, free healthcare, community living, dignity, no cruel treatment, equality, information, confidentiality, legal aid.</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">Explain the ACA Code of Ethics — its sections, purpose, and limitations.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>The <strong>American Counselling Association (ACA) Code of Ethics</strong> was the first counselling code, developed from the APA code. It contains <strong>9 sections</strong>:</p>
+        <ul>
+          <li><strong>A</strong> — Counselling relationship (roles, fees, termination; no sexual intimacy for 5 years post-contact)</li>
+          <li><strong>B</strong> — Confidentiality & privacy</li>
+          <li><strong>C</strong> — Professional responsibility (competence, advertising)</li>
+          <li><strong>D</strong> — Relationships with colleagues & employers</li>
+          <li><strong>E</strong> — Evaluation, assessment & interpretation</li>
+          <li><strong>F</strong> — Supervision, training & teaching</li>
+          <li><strong>G</strong> — Research & publications</li>
+          <li><strong>H</strong> (NEW) — Distance counselling, technology & social media</li>
+          <li><strong>I</strong> — Resolving ethical issues</li>
+        </ul>
+        <div class="answer-head">Why Ethical Codes Matter</div>
+        <ul>
+          <li>Protect clients' rights and define practitioner expectations</li>
+          <li>Allow the profession to self-regulate (reduce government control)</li>
+          <li>Control internal disagreements; promote stability</li>
+          <li>Protect practitioners from malpractice suits</li>
+          <li>Build public trust; protect against incompetent practitioners</li>
+        </ul>
+        <div class="answer-head">Limitations</div>
+        <ul>
+          <li>General and idealistic — rarely answer specific questions</li>
+          <li>Don't address all foreseeable dilemmas</li>
+          <li>Difficult to enforce</li>
+          <li>May conflict with legal codes</li>
+          <li>Don't address cross-cultural issues</li>
+          <li>Historical documents — what's acceptable now may be unethical later</li>
+          <li>Not proactive — can't guide new situations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u1">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">11</div>
+        <div class="q-text">Describe the roles and responsibilities of the counsellor and client in group counselling, including role playing.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Counsellor's Responsibility</div>
+        <p>The counsellor organises the group, explains expectations, and ensures a therapeutic climate. Key behaviours: generalise from one client's remarks, emphasise similarities, paraphrase for clarity, encourage mutual respect, maintain continuity between sessions.</p>
+        <p><strong>Bach's Do's:</strong> Be an accurate reflector; recognise you are a service-rendering member; share personal feelings as stimulus; help members tolerate individual differences.</p>
+        <p><strong>Bach's Don'ts:</strong> Don't act like an ordinary social group; don't encourage authority-based cures; don't let cohesion force suppression of reality.</p>
+        <div class="answer-head">Client's Responsibility</div>
+        <p>Each member agrees to help build the relationship. Through interaction, members create and maintain a therapeutic climate. Primary process evolves from member-to-member (not just member-counsellor).</p>
+        <div class="answer-head">Group Roles (3 categories)</div>
+        <ul>
+          <li><strong>Task Roles:</strong> Initiator-contributor, information seeker/giver, elaborator, coordinator, energizer, recorder</li>
+          <li><strong>Vitalizing Roles:</strong> Encourager, harmonizer, compromiser, gatekeeper, standard-setter, follower</li>
+          <li><strong>Antigroup Roles:</strong> Aggressor, blocker, recognition-seeker, dominator, help-seeker</li>
+        </ul>
+        <div class="answer-head">Role Playing</div>
+        <p>Counsellor explains the process and demonstrates. Each actor plays the role spontaneously as they perceive it. Actors may stop or switch roles. Useful for adolescents — provides perspective on self and others. <em>Caution:</em> Misuse can cause trauma if threatening material is externalised prematurely. Use when: client can't describe a situation, wants to know how others perceive them, needs social skills practice.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UNIT II ==================== -->
+<div class="unit-section" id="u2">
+  <div class="unit-heading">Unit II — Counselling Special Groups</div>
+  <div class="unit-desc">12 hours · Marriage, grief, trauma, family, disability, queer-affirmative counselling</div>
+
+  <div class="progress-row">
+    <span id="u2-prog-text">0 / 12 revealed</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="u2-prog-bar"></div></div>
+    <button class="expand-btn" onclick="expandAll('u2')">Reveal All</button>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m2">● 2 Mark Questions</div>
+
+    <div class="q-card m2-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">What is trauma counselling? <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Trauma counselling (also called trauma therapy or trauma-informed therapy) is a specialised form of counselling that helps individuals cope with and recover from traumatic experiences — such as accidents, abuse, natural disasters, or significant losses.</p>
+        <p>It addresses the <strong>psychological, emotional, and physiological impacts</strong> of trauma and supports individuals in processing their experiences, managing symptoms, and rebuilding their lives.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">Name the Four Horsemen of the Apocalypse in the Gottman Method.</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <ul>
+          <li><strong>Criticism</strong> — attacking partner's character (not behaviour)</li>
+          <li><strong>Contempt</strong> — expressing disdain, superiority, sarcasm, eye-rolling</li>
+          <li><strong>Defensiveness</strong> — deflecting blame, making excuses instead of taking responsibility</li>
+          <li><strong>Stonewalling</strong> — withdrawal/shutdown, silent treatment, emotional distance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">What are the three stages of Emotionally Focused Therapy (EFT)?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <ul>
+          <li><strong>Stage 1 — De-escalation:</strong> Addressing negative patterns and emotional reactivity; creating a safe emotional space.</li>
+          <li><strong>Stage 2 — Restructuring:</strong> Reshaping emotional responses and fostering new, positive communication patterns.</li>
+          <li><strong>Stage 3 — Consolidation:</strong> Strengthening changes made and promoting ongoing growth and connection.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What is EMDR therapy?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Eye Movement Desensitization and Reprocessing (EMDR)</strong> is a psychotherapy approach primarily used for trauma-related disorders like PTSD.</p>
+        <p>It is based on the idea that traumatic memories become "stuck" in the brain. The therapist guides the client to recall distressing memories while simultaneously performing <strong>bilateral stimulation</strong> (side-to-side eye movements, tapping, or auditory tones), allowing the brain to reprocess the memory.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">What are the tenets of Queer Affirmative Counselling Practice (QACP)?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Any 4–5 from the following:</p>
+        <ul>
+          <li>Using queer affirmative, non-stigmatising language</li>
+          <li>Creating an inclusive counselling setup (posters, resources)</li>
+          <li>Avoiding assumptions; respecting diversity</li>
+          <li>Challenging misinformation about queer identities</li>
+          <li>Facilitating self-acceptance and validation</li>
+          <li>Knowing community resources and making referrals</li>
+          <li>Maintaining confidentiality</li>
+          <li>Self-awareness and ongoing competence development</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m6">● 6 Mark Questions</div>
+
+    <div class="q-card m6-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">Explain the several techniques of marriage counselling. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Gottman Method</div>
+        <p>Developed by Drs. John and Julie Gottman, based on 40+ years of research. Key concepts: <strong>Sound Relationship House</strong> (7-level model) and the <strong>Four Horsemen</strong> (Criticism, Contempt, Defensiveness, Stonewalling). Focuses on communication, trust, and intimacy.</p>
+        <div class="answer-head">Emotionally Focused Therapy (EFT)</div>
+        <p>Developed by Sue Johnson and Les Greenberg. Grounded in attachment theory. Three stages: De-escalation → Restructuring → Consolidation. Promotes secure emotional bonds and improved communication.</p>
+        <div class="answer-head">Cognitive Behavioural Therapy (CBT)</div>
+        <p>Helps couples identify and change negative thought patterns. Involves cognitive restructuring, behavioural experiments, and breaking destructive cycles.</p>
+        <div class="answer-head">Behavioural Couples Therapy (BCT)</div>
+        <p>Based on behaviourism and social learning theory. Core principles: operant conditioning, communication skills training (active listening, "I" statements), problem-solving, and contingency management.</p>
+        <div class="answer-head">Solution-Focused Therapy (SFT)</div>
+        <p>Future-oriented; focuses on solutions rather than problems. Encourages couples to envision a preferred future and move toward it. Focuses on "how" rather than "why."</p>
+        <div class="answer-head">Psychodynamic Therapy</div>
+        <p>Explores unconscious processes and unresolved past experiences that influence current dynamics. Long-term approach; examines patterns outside conscious awareness.</p>
+        <div class="hint-box">Mnemonic: <strong>G-E-C-B-S-P</strong> — Gottman, EFT, CBT, BCT, SFT, Psychodynamic</div>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">Describe the different types of trauma and key aspects of trauma-informed counselling.</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Types of Trauma — By Duration</div>
+        <ul>
+          <li><strong>Acute Trauma:</strong> Single overwhelming event (accident, assault, disaster)</li>
+          <li><strong>Chronic Trauma:</strong> Repeated exposure over time (abuse, neglect, bullying)</li>
+          <li><strong>Complex Trauma:</strong> Multiple/prolonged events, often in childhood — severe long-lasting effects</li>
+        </ul>
+        <div class="answer-head">Types — By Cause</div>
+        <ul>
+          <li><strong>Physical Trauma:</strong> Injury to the body</li>
+          <li><strong>Emotional Trauma:</strong> Psychological response to distressing events</li>
+          <li><strong>Sexual Trauma:</strong> Unwanted sexual experiences</li>
+          <li><strong>Medical Trauma:</strong> During medical procedures/illness</li>
+          <li><strong>Attachment Trauma:</strong> Disruptions in early caregiver relationships</li>
+          <li><strong>Secondary Trauma:</strong> Exposure to others' trauma (caregivers, first responders)</li>
+        </ul>
+        <div class="answer-head">Key Aspects of Trauma Counselling</div>
+        <ul>
+          <li>Creating a safe, non-judgmental space</li>
+          <li>Psychoeducation about trauma reactions (flashbacks, hypervigilance, avoidance)</li>
+          <li>Trauma-informed care principles: safety, trustworthiness, choice, collaboration, empowerment</li>
+          <li>Building coping skills and building post-traumatic growth</li>
+        </ul>
+        <div class="answer-head">Therapies Used</div>
+        <p>EMDR (bilateral stimulation), Somatic Experiencing Therapy (SET — Dr. Peter Levine, body-focused), Exposure Therapy (imaginal and in vivo).</p>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Explain the types of family therapy used in systemic family counselling.</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Core Principles of Systemic Family Therapy</div>
+        <p>Family as a system; circular causality (problems arise from interaction patterns); communication is key; focus on change, not blame.</p>
+        <div class="answer-head">1. Structural Family Therapy (Salvador Minuchin)</div>
+        <p>Focuses on restructuring the family system — addressing dysfunctional boundaries, hierarchies, and patterns. Five principles: focus on interactions; "matrix of identity"; family structure based on social interactions; well-functioning family adapts to needs; therapist helps family outgrow constraining patterns.</p>
+        <div class="answer-head">2. Strategic Family Therapy (Jay Haley / Milton Erickson)</div>
+        <p>Emphasises strategic interventions. Core principles: problems from circular interaction, focus on change not insight. Key techniques: <em>paradoxical interventions</em> (e.g., asking child to throw more tantrums), reframing, positive reinforcement, cognitive restructuring.</p>
+        <div class="answer-head">3. Narrative Therapy (Michael White & David Epston)</div>
+        <p>Re-authoring individuals' stories. Problems are externalised (not the person's fault). Techniques: externalising the problem, deconstructing dominant narratives, highlighting exceptions, co-constructing preferred narratives.</p>
+        <div class="answer-head">4. Bowenian Family Therapy (Murray Bowen)</div>
+        <p>Focuses on multigenerational dynamics. Key concepts: <em>differentiation of self</em>, triangulation, family projection process, emotional cutoff. Techniques: genograms, process questions, coaching differentiation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m10">● 10 Mark Questions</div>
+
+    <div class="q-card m10-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">How do therapists work with clients suffering from grief and bereavement? <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Grief and bereavement counselling is a specialised form aimed at supporting individuals coping with loss — death of a loved one, anticipated loss, complicated grief, etc.</p>
+        <div class="answer-head">Who Benefits</div>
+        <p>Individuals grieving any death, partners, parents, children/adolescents, those with anticipated loss (terminal illness), those with complicated/prolonged grief.</p>
+        <div class="answer-head">Benefits of Therapy</div>
+        <ul>
+          <li>Reducing emotional distress and intensity of grief</li>
+          <li>Developing healthy coping mechanisms</li>
+          <li>Honouring the memory of the loved one</li>
+          <li>Decreasing isolation and finding support</li>
+        </ul>
+        <div class="answer-head">Techniques Used</div>
+        <ul>
+          <li><strong>Talk therapy:</strong> Safe space to express emotions without judgment</li>
+          <li><strong>Grief education:</strong> Explaining normal stages and emotions of grief</li>
+          <li><strong>Coping skills:</strong> Relaxation, mindfulness, journalling</li>
+          <li><strong>Social connection:</strong> Support from family and friends</li>
+          <li><strong>Addressing complicated grief</strong> with additional interventions</li>
+        </ul>
+        <div class="answer-head">Counselling for Children</div>
+        <p>Children grieve through play, behavioural changes, withdrawal, or physical symptoms. Counselling provides: age-appropriate explanations, coping mechanisms, sense of normalcy, support networks. Types: individual, play therapy, group therapy, family therapy.</p>
+        <div class="answer-head">Counselling for Adults</div>
+        <p>Addresses emotional processing (stages of grief), practical challenges (decisions, relationships, balancing daily life), and finding meaning.</p>
+        <div class="answer-head">Therapy Types for Adults</div>
+        <ul>
+          <li><strong>CBT</strong> — challenge unhelpful thoughts about loss</li>
+          <li><strong>IPT (Interpersonal Therapy)</strong> — address role transitions, social functioning</li>
+          <li><strong>Mindfulness-Based (MBSR/MBCT)</strong> — present-moment awareness</li>
+          <li><strong>Narrative Therapy</strong> — personal story of loss, meaning-making</li>
+          <li><strong>Existential Therapy</strong> — meaning, mortality, purpose</li>
+          <li><strong>Attachment-Based Therapy</strong> — how attachment style shapes grief</li>
+          <li><strong>Expressive Therapies</strong> — art, music, poetry for non-verbal processing</li>
+          <li><strong>Group Therapy</strong> — shared experience, validation, community</li>
+          <li><strong>DBT (Marsha Linehan)</strong> — emotion management, distress tolerance</li>
+          <li><strong>SFBT</strong> — strengths-based, 6–12 sessions; identify existing resources</li>
+        </ul>
+        <div class="hint-box">For 10 marks: intro → who → benefits → techniques → children vs adults → therapy types (at least 4–5). That's a complete answer.</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">Explain in detail the need for counselling persons with disabilities and the types of disabilities.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Types of Disabilities (7)</div>
+        <ul>
+          <li><strong>Physical:</strong> Paralysis, limb loss, cerebral palsy, muscular dystrophy, spinal cord injury</li>
+          <li><strong>Sensory:</strong> Visual impairment, hearing loss/deafness, taste/smell conditions</li>
+          <li><strong>Intellectual:</strong> Limitations in intellectual functioning and adaptive behaviour</li>
+          <li><strong>Developmental:</strong> Autism spectrum, Down syndrome, ADHD, learning disabilities</li>
+          <li><strong>Psychiatric:</strong> Depression, anxiety, schizophrenia, PTSD, eating disorders</li>
+          <li><strong>Neurological:</strong> Epilepsy, MS, Parkinson's, TBI, cerebral palsy</li>
+          <li><strong>Chronic Health:</strong> Diabetes, asthma, autoimmune diseases, chronic pain</li>
+        </ul>
+        <div class="answer-head">Need for Counselling (10 reasons)</div>
+        <ul>
+          <li><strong>Emotional support:</strong> Safe space to express feelings about the disability</li>
+          <li><strong>Psychoeducation:</strong> Information about the disability, causes, treatments</li>
+          <li><strong>Identity exploration:</strong> How disability intersects with identity (race, gender, sexuality)</li>
+          <li><strong>Adjustment and coping:</strong> Adaptive strategies for practical and emotional challenges</li>
+          <li><strong>Improving self-esteem:</strong> Challenge stigma-related negative beliefs</li>
+          <li><strong>Enhancing relationships:</strong> Address communication difficulties, social isolation</li>
+          <li><strong>Addressing mental health:</strong> Higher risk of depression, anxiety, trauma</li>
+          <li><strong>Goal setting & life planning:</strong> Realistic aspirations despite challenges</li>
+          <li><strong>Advocacy & empowerment:</strong> Navigate systems of care, self-advocacy skills</li>
+          <li><strong>Social inclusion:</strong> Promote community engagement and a sense of belonging</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">11</div>
+        <div class="q-text">Write a detailed note on Queer Affirmative Counselling — its tenets and therapeutic approaches.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Queer affirmative counselling embraces and validates clients' diverse sexual and gender identities and proactively addresses heterosexism and transgender oppression.</p>
+        <div class="answer-head">Why It's Needed</div>
+        <p>LGBTQIA+ clients face individual and institutional discrimination — employment and housing discrimination, bans on same-sex adoption, anti-bullying laws that exclude LGBTQ+ protections, lack of competent healthcare providers, difficulty obtaining identity documents affirming gender.</p>
+        <div class="answer-head">Tenets of QACP (8)</div>
+        <ul>
+          <li>Queer affirmative, non-stigmatising <strong>language</strong></li>
+          <li>Inclusive <strong>setup</strong> (posters, books, safe space signals)</li>
+          <li><strong>Avoiding assumptions</strong> — room for voluntary disclosure, asking about gender/orientation respectfully</li>
+          <li><strong>Challenging misinformation</strong> — correcting distorted media representations and client misconceptions</li>
+          <li><strong>Facilitating self-acceptance</strong> — validation of lived realities</li>
+          <li><strong>Knowing community resources</strong> — NGOs, support groups, referrals</li>
+          <li>Maintaining <strong>confidentiality</strong></li>
+          <li><strong>Self-awareness and competence</strong> — knowing one's biases, continuing education</li>
+        </ul>
+        <div class="answer-head">Therapeutic Approaches</div>
+        <p><strong>Affirmative CBT:</strong> Uses the ABC model (Activating event → Beliefs → Consequences). Highlights the client's queer identity as a <em>strength</em>, not a deficit. Challenges cognitive distortions related to identity.</p>
+        <p><strong>Person-Centred Therapy (Manshadi, 2019):</strong> Six phases of sexual identity development — (1) Identity confusion, (2) Comparison with heterosexual identity, (3) Identity tolerance, (4) Sexuality insight, (5) Pride in homosexual identity, (6) Self-actualisation. Counsellor's role: build trust, unconditional positive regard, empathy, and create a safe atmosphere through all six phases.</p>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u2">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">12</div>
+        <div class="q-text">Describe in detail the Gottman Method for marital counselling.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>The <strong>Gottman Method</strong> is a research-based approach to couples therapy developed by Drs. John and Julie Gottman, based on over four decades of research. It focuses on strengthening communication, understanding, and intimacy.</p>
+        <div class="answer-head">Sound Relationship House</div>
+        <p>A foundational metaphor representing the levels of a healthy relationship. From base to top: Build Love Maps → Share Fondness & Admiration → Turn Towards Instead of Away → The Positive Perspective → Manage Conflict → Make Life Dreams Come True → Create Shared Meaning. The walls of the house are <em>Commitment</em> and <em>Trust</em>.</p>
+        <div class="answer-head">Four Horsemen of the Apocalypse</div>
+        <ul>
+          <li><strong>Criticism:</strong> Attacking partner's character, not specific behaviour. "You always ignore my needs!" (vs. a complaint about a specific act)</li>
+          <li><strong>Contempt:</strong> More intense — expressing superiority, disdain. Eye-rolling, sarcasm, name-calling. Most destructive of the four.</li>
+          <li><strong>Defensiveness:</strong> Responding to criticism by deflecting blame, making excuses, counter-complaining. "It's not my fault!"</li>
+          <li><strong>Stonewalling:</strong> Withdrawal, emotional shutdown, silent treatment. Avoidance of conflict but creates emotional distance.</li>
+        </ul>
+        <div class="answer-head">Why These Matter</div>
+        <p>These four patterns are <em>predictors</em> of relationship failure. Gottman's research showed he could predict divorce with high accuracy by observing these patterns. The antidotes: use gentle start-ups (vs. criticism), express appreciation (vs. contempt), take responsibility (vs. defensiveness), self-soothe and return (vs. stonewalling).</p>
+        <div class="hint-box">Remember: Sound Relationship House = 7 levels + 2 walls (trust & commitment). Four Horsemen = Criticism → Contempt → Defensiveness → Stonewalling.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UNIT III ==================== -->
+<div class="unit-section" id="u3">
+  <div class="unit-heading">Unit III — Counselling Addictions</div>
+  <div class="unit-desc">10 hours · Substance use, models of addiction, TTM, relapse prevention</div>
+
+  <div class="progress-row">
+    <span id="u3-prog-text">0 / 11 revealed</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="u3-prog-bar"></div></div>
+    <button class="expand-btn" onclick="expandAll('u3')">Reveal All</button>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m2">● 2 Mark Questions</div>
+
+    <div class="q-card m2-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">List four symptoms of substance abuse. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Any four from DSM-5:</p>
+        <ul>
+          <li>Using more of the substance than originally planned</li>
+          <li>Being unable to stop using the substance</li>
+          <li>Craving the substance</li>
+          <li>Developing <strong>tolerance</strong> (needing larger amounts for the same effect)</li>
+          <li>Experiencing <strong>withdrawal symptoms</strong> when use is stopped</li>
+          <li>Spending large amounts of time seeking, using, or recovering from use</li>
+          <li>Continuing use despite negative health effects</li>
+          <li>Being unable to keep up with daily responsibilities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What is dual diagnosis?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Dual diagnosis</strong> (also called co-occurring disorders) refers to the presence of both a <strong>substance use disorder and a mental health disorder simultaneously</strong> in an individual.</p>
+        <p>Common co-occurring conditions: depression, anxiety, bipolar disorder, PTSD, personality disorders. The two conditions influence each other: e.g., a person with depression may use substances to self-medicate, worsening mental health and leading to addiction.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">Differentiate between relapse and slip.</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <ul>
+          <li><strong>Relapse:</strong> Significant return to substance use; repeated use over time; discouraging, sets progress back significantly.</li>
+          <li><strong>Slip:</strong> Brief, unplanned one-time event; short-lived; serves as a wake-up call — a minor setback rather than full regression.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What is codependency in the context of addiction?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Codependency</strong> is a dysfunctional pattern where a person excessively focuses on meeting the needs of another (who is addicted), often at the detriment of their own well-being.</p>
+        <p>The codependent unknowingly <em>enables</em> the addict by making excuses, covering up mistakes, or providing financial support. This cushions consequences, delays the addict's "rock bottom," and postpones recovery.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m6">● 6 Mark Questions</div>
+
+    <div class="q-card m6-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">Describe the Transtheoretical Model of Change (TTM). <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Developed by <strong>Prochaska and DiClemente</strong> in the late 1970s. Also called the Stages of Change Model. It is a model of <em>intentional change</em>, based on the insight that people do not change behaviour quickly and decisively but move through 6 distinct stages.</p>
+        <div class="answer-head">The 6 Stages</div>
+        <ul>
+          <li><strong>Precontemplation:</strong> No intention to change in the next 6 months. Unaware of problem or in denial. Overweigh cons of change.</li>
+          <li><strong>Contemplation:</strong> Aware of need to change; weighing pros and cons. Ambivalent. Intend to change within 6 months.</li>
+          <li><strong>Preparation:</strong> Actively planning — setting goals, seeking information. Ready to take action within 30 days.</li>
+          <li><strong>Action:</strong> Changed behaviour within last 6 months. Actively reducing/eliminating substance use. Often starts in detox/treatment centre.</li>
+          <li><strong>Maintenance:</strong> Sustained change for 6+ months. Reinforcing positive behaviours, preventing relapse. Ongoing support needed.</li>
+          <li><strong>Termination:</strong> No desire to return to unhealthy behaviour; certain will not relapse. Rarely reached — most stay in maintenance.</li>
+        </ul>
+        <div class="answer-head">Processes of Change</div>
+        <p><strong>Cognitive/Experiential:</strong> Consciousness raising, emotional arousal, self re-evaluation, environmental re-evaluation, social liberation.</p>
+        <p><strong>Behavioural:</strong> Self-liberation, stimulus control, reinforcement management, helping relationships.</p>
+        <div class="hint-box">Stages: Pre-Co-Pre-A-M-T → "People Can Potentially Achieve Meaningful Transformation"</div>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">Explain any four models of addiction.</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">1. Social/Environmental Model</div>
+        <p>Addiction as a learned behaviour influenced by social interactions, cultural norms, and access to support systems. Factors: poverty, lack of education/healthcare, social stigma, peer influence, home/school environment.</p>
+        <div class="answer-head">2. Genetic Model</div>
+        <p>Genetic variations predispose individuals to addiction — affecting metabolism of drugs, neurotransmitter systems (dopamine, serotonin, GABA), reward processing, and impulse control. Twin studies show family history increases risk. Not deterministic.</p>
+        <div class="answer-head">3. Coping Model</div>
+        <p>Addiction as self-medication — substances used to cope with trauma, stress, anxiety, or depression. Explains why relapse occurs when individuals face stress they haven't learned to handle differently. Closely linked to dual diagnosis.</p>
+        <div class="answer-head">4. Biopsychosocial Model (Most Comprehensive)</div>
+        <p>Acknowledges the interplay of: Biological (genetics, brain chemistry, physiology), Psychological (personality, emotional regulation, mental health), and Social (family dynamics, peer influence, cultural norms, socioeconomic status) factors. Moves away from viewing addiction as a moral failing or lack of willpower.</p>
+        <div class="hint-box">For 6 marks, explain 4 clearly. For 10 marks, cover all 8: Social, Genetic, Personality, Coping, Social Learning, Conditioning, Compulsive, Biopsychosocial.</div>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">What are the different markers of change and how do you prevent relapse?</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Markers of Change (4 domains)</div>
+        <ul>
+          <li><strong>Behavioural:</strong> Reduced substance use, engaging in healthy activities, improved daily functioning, reduced risky behaviours</li>
+          <li><strong>Emotional:</strong> Improved mood, reduced cravings, increased emotional regulation, improved self-esteem</li>
+          <li><strong>Cognitive:</strong> Shifting attitudes, identifying triggers, challenging negative thoughts, improved decision-making</li>
+          <li><strong>Social:</strong> Stronger support system, improved communication, reduced conflict, renewed interest in social activities</li>
+        </ul>
+        <div class="answer-head">Relapse Prevention (4 steps)</div>
+        <ul>
+          <li><strong>1. Identify triggers</strong> — both internal (emotions, stress, craving) and external (places, people, situations)</li>
+          <li><strong>2. Strategies against triggers</strong> — cognitive restructuring, urge surfing, exposure therapy, avoiding high-risk situations, healthy coping mechanisms</li>
+          <li><strong>3. Build support system</strong> — therapy, support groups (e.g., AA), specialised programmes, healthy relationships</li>
+          <li><strong>4. Develop relapse prevention plan</strong> — identify warning signs, develop coping strategies, maintain healthy lifestyle, celebrate milestones</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m10">● 10 Mark Questions</div>
+
+    <div class="q-card m10-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Explain the different models of addiction in detail. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>There are <strong>8 models</strong> explaining the development and maintenance of addiction:</p>
+        <div class="answer-head">1. Social/Environmental Model</div>
+        <p>Addiction as a learned behaviour shaped by social context, cultural norms, peer pressure, and environmental factors (poverty, availability of drugs, neighbourhood). For nicotine, alcohol, and cannabis, familial environmental factors were critical in early adolescence.</p>
+        <div class="answer-head">2. Genetic Model</div>
+        <p>Genetic predispositions influence susceptibility — variations in dopamine, serotonin, and GABA systems affect reward processing and impulse control. Twin and family studies confirm hereditary risk, though it is not deterministic.</p>
+        <div class="answer-head">3. Personality Model</div>
+        <p>Certain traits — sensation-seeking, impulsivity, low conscientiousness, neuroticism — predispose individuals to addiction. Psychodynamic perspective: unresolved emotional issues lead to substance use as emotional regulation.</p>
+        <div class="answer-head">4. Coping Model</div>
+        <p>Substances are used as self-medication for stress, trauma, anxiety, or depression. Vulnerable individuals lack healthier coping mechanisms. Explains relapse during stressful situations. Linked to dual diagnosis.</p>
+        <div class="answer-head">5. Social Learning Model</div>
+        <p>Addiction learned through observing others (family, peers, media) using substances and experiencing rewards — <em>vicarious reinforcement</em>. Seeing others gain social approval or mood enhancement through use increases likelihood of imitation.</p>
+        <div class="answer-head">6. Conditioning Model</div>
+        <p><em>Classical conditioning:</em> Environmental cues (places, smells, people) become associated with drug use and trigger cravings. <em>Operant conditioning:</em> Positive reinforcement (pleasure) and negative reinforcement (relief from withdrawal) maintain use.</p>
+        <div class="answer-head">7. Compulsive Model</div>
+        <p>Emphasises loss of control and habitual, driven behaviour. Addiction disrupts brain circuits for reward, decision-making, and impulse control. Continues despite severe negative consequences — not just pleasure-seeking.</p>
+        <div class="answer-head">8. Biopsychosocial Model (Most Widely Accepted)</div>
+        <p>Comprehensive interplay of: <strong>Biological</strong> (genetics, neurobiology, physiology), <strong>Psychological</strong> (personality, emotional regulation, mental health), and <strong>Social</strong> (family, peers, culture, socioeconomic factors). Rejects the "moral failing" view — addiction is a complex, multi-determined condition.</p>
+        <div class="hint-box">Mnemonic for 8 models: <strong>S-G-P-C-SL-CO-CM-B</strong> — Social, Genetic, Personality, Coping, Social Learning, Conditioning, Compulsive, Biopsychosocial.</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">Describe substance use, abuse, and dependence, the stages of addiction, and the different drug classes and their effects.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Definitions</div>
+        <ul>
+          <li><strong>Substance Use:</strong> Simply using a substance — for medical, recreational, or religious purposes.</li>
+          <li><strong>Substance Abuse:</strong> A pattern of use causing negative consequences — work, school, health, relationships.</li>
+          <li><strong>Substance Dependence:</strong> Physical and/or psychological need for a substance; withdrawal on stopping.</li>
+          <li><strong>Addiction:</strong> Chronic, relapsing condition — compulsive drug seeking despite harmful consequences. Involves changes in brain reward circuitry.</li>
+        </ul>
+        <div class="answer-head">6 Stages of Addiction</div>
+        <p>Initial use → Abuse → Tolerance → Dependence → Addiction → Relapse</p>
+        <div class="answer-head">DSM-5 Categories of Symptoms</div>
+        <ul>
+          <li>Impaired control</li>
+          <li>Social problems</li>
+          <li>Risky use</li>
+          <li>Drug effects (tolerance + withdrawal)</li>
+        </ul>
+        <div class="answer-head">Drug Classes</div>
+        <ul>
+          <li><strong>Depressants</strong> (Alcohol, Xanax, Valium): Slow brain/body — disorientation, depression, fatigue</li>
+          <li><strong>Stimulants</strong> (Nicotine, Cocaine, Meth): Speed up — rapid heartbeat, seizures, heart attack</li>
+          <li><strong>Hallucinogens</strong> (LSD, Psilocybin): Alter perceptions — increased temperature, sweating, psychosis</li>
+          <li><strong>Dissociatives</strong> (PCP, Ketamine): Alter perception + detachment — disorientation, memory issues</li>
+          <li><strong>Opioids</strong> (Heroin, Morphine, Codeine): Relieve pain, induce euphoria — drowsiness, coma, collapsed veins</li>
+          <li><strong>Inhalants</strong> (Paint thinners, Gasoline): Breathable mind-altering — slurred speech, brain damage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">Describe the TTM in full detail — stages, processes of change, markers of change, and relapse prevention.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">TTM Overview</div>
+        <p>Prochaska & DiClemente (late 1970s). Model of intentional change. Evolved from studying smokers who quit independently. People do not change quickly — they move through 6 stages.</p>
+        <div class="answer-head">6 Stages (with timeframes)</div>
+        <ul>
+          <li><strong>Precontemplation</strong> — No change intent in next 6 months; denial or unawareness</li>
+          <li><strong>Contemplation</strong> — Aware; ambivalent; intent within 6 months</li>
+          <li><strong>Preparation</strong> — Planning; ready within 30 days</li>
+          <li><strong>Action</strong> — Changed in last 6 months; real behaviour change begins</li>
+          <li><strong>Maintenance</strong> — Sustained 6+ months; prevent relapse</li>
+          <li><strong>Termination</strong> — No desire to return; rarely reached</li>
+        </ul>
+        <p>Note: People can relapse and re-enter at any stage.</p>
+        <div class="answer-head">Cognitive/Experiential Processes of Change</div>
+        <ul>
+          <li><strong>Consciousness Raising</strong> — increasing awareness of consequences</li>
+          <li><strong>Emotional Arousal</strong> — strong emotions (guilt, shame) motivate change</li>
+          <li><strong>Self Re-evaluation</strong> — assessing discrepancy between current behaviour and ideal self</li>
+          <li><strong>Environmental Re-evaluation</strong> — assessing impact on relationships and community</li>
+          <li><strong>Social Liberation</strong> — belief in ability to change; committing to action</li>
+        </ul>
+        <div class="answer-head">Behavioural Processes of Change</div>
+        <ul>
+          <li><strong>Self-Liberation</strong> — commitment + action steps toward sobriety</li>
+          <li><strong>Stimulus Control</strong> — modifying environment to reduce exposure to triggers</li>
+          <li><strong>Reinforcement Management</strong> — restructuring rewards/consequences for sobriety</li>
+          <li><strong>Helping Relationships</strong> — social support network for recovery</li>
+        </ul>
+        <div class="answer-head">Markers of Change</div>
+        <p>Behavioural (reduced use), Emotional (improved mood), Cognitive (shifting attitudes), Social (stronger support).</p>
+        <div class="answer-head">Context of Change</div>
+        <p>Internal: motivation, self-efficacy, readiness for change, cravings. External: social support, family dynamics, access to treatment, socioeconomic factors.</p>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u3">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">11</div>
+        <div class="q-text">Differentiate between obsession and addiction. Explain polysubstance use and dual diagnosis.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Obsession vs Addiction</div>
+        <table style="width:100%; border-collapse:collapse; font-size:0.85rem; margin-bottom:0.8rem;">
+          <tr style="background:#f5f5f5;"><th style="text-align:left; padding:6px; border:1px solid #ddd;">Feature</th><th style="text-align:left; padding:6px; border:1px solid #ddd;">Obsession</th><th style="text-align:left; padding:6px; border:1px solid #ddd;">Addiction</th></tr>
+          <tr><td style="padding:6px; border:1px solid #ddd;">Focus</td><td style="padding:6px; border:1px solid #ddd;">Thoughts, ideas, images</td><td style="padding:6px; border:1px solid #ddd;">Substance or behaviour</td></tr>
+          <tr><td style="padding:6px; border:1px solid #ddd;">Motivation</td><td style="padding:6px; border:1px solid #ddd;">Reduce anxiety/distress</td><td style="padding:6px; border:1px solid #ddd;">Pleasure or withdrawal relief</td></tr>
+          <tr><td style="padding:6px; border:1px solid #ddd;">Control</td><td style="padding:6px; border:1px solid #ddd;">May be aware and resist</td><td style="padding:6px; border:1px solid #ddd;">Often unable to control</td></tr>
+          <tr><td style="padding:6px; border:1px solid #ddd;">Consequences</td><td style="padding:6px; border:1px solid #ddd;">May interfere with daily life</td><td style="padding:6px; border:1px solid #ddd;">Serious negative impact on health, finances, relationships</td></tr>
+        </table>
+        <div class="answer-head">Polysubstance / Multiple Substance Use</div>
+        <p>Concurrent use of two or more substances. Compared to single-drug users, polydrug users suffer greater cognitive deficits, hindering treatment success.</p>
+        <ul>
+          <li><strong>Intentional:</strong> Taking a drug to increase/decrease effects of another, or to experience the combination.</li>
+          <li><strong>Unintentional:</strong> Drugs mixed/cut with other substances (e.g., fentanyl) without knowledge.</li>
+        </ul>
+        <div class="answer-head">Dual Diagnosis</div>
+        <p>Co-occurrence of a substance use disorder (SUD) AND a mental health disorder simultaneously. Common combos: depression + alcohol, PTSD + opioids, anxiety + benzodiazepines.</p>
+        <p>The relationship is complex and bidirectional: mental illness can lead to self-medication → addiction, and addiction can trigger/worsen mental illness. Presents unique challenges in assessment, diagnosis, and treatment planning.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UNIT IV ==================== -->
+<div class="unit-section" id="u4">
+  <div class="unit-heading">Unit IV — Testing & Assessment in Counselling</div>
+  <div class="unit-desc">10 hours · Test qualities, classification, administration, MSE</div>
+
+  <div class="progress-row">
+    <span id="u4-prog-text">0 / 11 revealed</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="u4-prog-bar"></div></div>
+    <button class="expand-btn" onclick="expandAll('u4')">Reveal All</button>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m2">● 2 Mark Questions</div>
+
+    <div class="q-card m2-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">1</div>
+        <div class="q-text">Define psychometrics. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Psychometrics</strong> is the discipline of comparing test scores of a person to a <em>norm-referenced group</em>. Specialists in this area are called <strong>psychometrists</strong>.</p>
+        <p>The opposite is <strong>edumetrics</strong>, based on a constructivist approach, where client achievement is compared to their own previous and best results (not to a group norm).</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">2</div>
+        <div class="q-text">What is content validity? <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Content validity</strong> (also called face validity) is the degree to which a test <em>appears to measure</em> what it is supposed to measure, and whether it includes a fair sample of the universe of factors it is supposed to assess.</p>
+        <p>Content validity is generally associated with achievement, aptitude, and ability tests.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">3</div>
+        <div class="q-text">What is the difference between reliability and validity in testing?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Validity</strong> is the degree to which a test measures what it is supposed to measure. It ensures appropriate interpretation of scores.</p>
+        <p><strong>Reliability</strong> is the degree to which a test produces <em>consistent scores</em> when people are retested with the same or equivalent instrument.</p>
+        <p>Key point: A test may be <strong>reliable but not valid</strong> (e.g., consistently measures the wrong thing), but a test cannot be valid without being reliable.</p>
+      </div>
+    </div>
+
+    <div class="q-card m2-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">4</div>
+        <div class="q-text">What are norms in psychological testing?</div>
+        <div class="q-tag m2">2 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Norms</strong> are average performance scores for specified groups, which make meaningful comparisons among people possible. They reflect what can be expected from a particular population.</p>
+        <p>Limitation: Norms established on majority populations may discriminate against cultural minorities and disadvantaged groups. Counsellors should establish <em>local norms</em> to minimise bias.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m6">● 6 Mark Questions</div>
+
+    <div class="q-card m6-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">5</div>
+        <div class="q-text">What are the different types of interest and personality tests available? <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Interest / Career Tests</div>
+        <p><strong>Strong Interest Inventory (SII):</strong> Originated from E. K. Strong Jr. (1927). Results in three forms: General Occupational Themes, Basic Interest Scales, Occupational Scales. Linked to Holland's RIASEC theory (Realistic, Investigative, Artistic, Social, Enterprising, Conventional).</p>
+        <p><strong>Kuder Occupational Interest Survey (KOIS):</strong> Published 1939. Triadic format. 10 career areas: Social services, Persuasive, Clerical, Computational, Musical, Artistic, Literary, Mechanical, Outdoor, Scientific.</p>
+        <p><strong>Career Beliefs Inventory (CBI, Krumboltz):</strong> Identifies deep-seated beliefs that may block career progress. Best used at the start of career counselling.</p>
+        <div class="answer-head">Personality Tests — Objective</div>
+        <p><strong>MMPI-2:</strong> Most widely used psychological test. 10 clinical scales + 3 validity scales (Lie-L, Infrequency-F, Correction-K). Detects anger, Type A behaviour, marital distress. Requires extensive training.</p>
+        <p><strong>Myers-Briggs Type Indicator (MBTI):</strong> Based on Carl Jung's theory. 166 two-choice items. Four bipolar indexes: EI (Extroversion/Introversion), SN (Sensing/Intuition), TF (Thinking/Feeling), JP (Judgement/Perception) → 16 personality types. Used in career counselling, family therapy, team building.</p>
+        <p><strong>Other:</strong> EPPS, CPI (California Psychological Inventory), 16PF, STAI (State-Trait Anxiety Inventory).</p>
+        <div class="answer-head">Personality Tests — Projective</div>
+        <p><strong>Rorschach Inkblot Test (1921):</strong> 10 ink blots — responses interpreted to diagnose psychotic vs non-psychotic thinking.</p>
+        <p><strong>Thematic Apperception Test (TAT)</strong> and <strong>House-Tree-Person (HTP)</strong> test. Especially useful in multicultural settings (minimal language required).</p>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">6</div>
+        <div class="q-text">Give a brief note on the administration and interpretation of tests. <span class="prev-qp-badge">prev QP</span></div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Administration</div>
+        <p>Process described in the test manual — uniform procedures from room preparation to instructions. Some tests have specialised instructions that must be followed for valid results.</p>
+        <p><strong>Involving test takers in selection:</strong> Advantages include — willingness to accept results, promotes independence, valuable decision-making practice, better fit with client's needs.</p>
+        <div class="answer-head">4 Types of Interpretation</div>
+        <ul>
+          <li><strong>Descriptive:</strong> Current status of the test taker</li>
+          <li><strong>Genetic:</strong> How the person came to be this way</li>
+          <li><strong>Predictive:</strong> Forecasting future performance</li>
+          <li><strong>Evaluative:</strong> Recommendations by the interpreter</li>
+        </ul>
+        <div class="answer-head">Best Practices for Interpretation</div>
+        <ul>
+          <li>Hanna (1988): Use <em>percentile rank</em> for clear descriptive interpretation</li>
+          <li>Tyler: Scores are clues — consider in context of all other client information</li>
+          <li>Tinsley & Bradley: Establish rapport before interpretation; encourage client feedback and dialogue</li>
+          <li>Miller's 5-step plan: Client recalls test day feelings → reviews purpose → examines results → integrates with self-knowledge → develops self-study plan</li>
+          <li>Strahan & Kelly: Use simple graph displays for concrete, visual communication</li>
+        </ul>
+        <div class="hint-box">Misuse = good test, wrong person, wrong way. Emphasise: counsellor must know the test's strengths, limitations, norms, and validity before interpreting.</div>
+      </div>
+    </div>
+
+    <div class="q-card m6-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">7</div>
+        <div class="q-text">Explain the qualities of a good test — validity, reliability, standardisation and norms.</div>
+        <div class="q-tag m6">6 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">1. Validity</div>
+        <p>Degree to which a test measures what it is supposed to measure. Four types:</p>
+        <ul>
+          <li><strong>Content (Face) Validity</strong> — appears to measure what it should; fair sample of the universe of factors</li>
+          <li><strong>Construct Validity</strong> — what is the test <em>really</em> measuring? Applied to personality and interest inventories.</li>
+          <li><strong>Criterion Validity</strong> — comparison to actual performance. <em>Concurrent</em> (criterion available at testing) vs <em>Predictive</em> (criterion available later). E.g., MMPI-2 = concurrent; SII = predictive.</li>
+          <li><strong>Consequential Validity</strong> — social implications of test use and interpretation</li>
+        </ul>
+        <div class="answer-head">2. Reliability</div>
+        <p>Consistency of test scores on re-testing. Three methods:</p>
+        <ul>
+          <li>Test-retest (same test, later time)</li>
+          <li>Parallel/Alternate form (two equivalent versions)</li>
+          <li>Internal consistency / split-half (compare two halves of the test)</li>
+        </ul>
+        <div class="answer-head">3. Standardisation</div>
+        <p>Uniform conditions for administration and scoring, allowing comparison across individuals and over time.</p>
+        <div class="answer-head">4. Norms</div>
+        <p>Average performance scores for specified groups. Allow meaningful comparison. Limitation: norms based on majority populations may discriminate against minority groups → counsellors should establish local norms.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mark-section">
+    <div class="mark-label m10">● 10 Mark Questions</div>
+
+    <div class="q-card m10-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">8</div>
+        <div class="q-text">Describe in detail the classification of tests used in counselling.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p>Tests in counselling are classified by Shertzer & Stone (1981) in 7 ways (standardised vs non-standardised, individual vs group, speed vs power, etc.) but most importantly by <em>purpose</em> into 4 categories:</p>
+        <div class="answer-head">1. Intelligence / Aptitude Tests</div>
+        <p>Intelligence = linguistic and problem-solving capabilities. Modern tests descended from Alfred Binet (France, early 1900s).</p>
+        <p><strong>Stanford-Binet Intelligence Scale</strong> — Terman, 1916.</p>
+        <p><strong>Wechsler Scales:</strong> WPPSI-III (ages 2.5–7.25), WISC-IV (ages 6–16), WAIS-IV (ages 16–89). Provide verbal, performance, and full-scale IQ.</p>
+        <p><strong>Aptitude Tests:</strong> Multi-aptitude batteries (SAT, ACT, DAT, MAT) and component ability tests (music, mechanical).</p>
+        <div class="answer-head">2. Interest / Career Tests</div>
+        <p><strong>Strong Interest Inventory (SII):</strong> Linked to Holland's RIASEC. Three levels of results: General Occupational Themes, Basic Interest Scales, Occupational Scales.</p>
+        <p><strong>Kuder Occupational Interest Survey (KOIS):</strong> Triadic format; 10 broad career areas.</p>
+        <p><strong>Career Beliefs Inventory (CBI):</strong> Identifies blocking beliefs; used at start of career counselling.</p>
+        <div class="answer-head">3. Personality Tests</div>
+        <p><strong>Objective:</strong> MMPI-2 (10 clinical scales; L, F, K validity scales; most widely used), MBTI (Jung's theory; EI–SN–TF–JP; 16 types; used in career, family, team contexts), 16PF, STAI, EPPS, CPI.</p>
+        <p><strong>Projective:</strong> Rorschach (10 ink blots; published 1921; diagnoses psychotic thoughts), TAT (thematic stories), HTP. Valuable in multicultural settings.</p>
+        <div class="answer-head">4. Achievement Tests</div>
+        <p>Measures degree of accomplishment in a subject. Teacher-made vs standardised. Standardised batteries: Iowa Tests of Basic Skills, Stanford Achievement Test, Wide Range Achievement Test, Terra Nova.</p>
+        <p>Adult achievement: GED. Professional: National Counsellor Examination (NCE), Law School Admissions Test.</p>
+        <div class="hint-box">Remember: 4 categories — Intelligence/Aptitude, Interest/Career, Personality, Achievement. For personality: Objective (MMPI-2, MBTI) vs Projective (Rorschach, TAT).</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">9</div>
+        <div class="q-text">Explain the concept of assessment in counselling, including the Mental Status Examination (MSE).</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <p><strong>Assessment</strong> is the collection of information and measures of human behaviour beyond just test data. Anastasi (1992): "the intensive study of an individual, leading to recommendations for action in solving a particular problem."</p>
+        <div class="answer-head">6 Purposes of Assessment (Cormier & Cormier)</div>
+        <ol>
+          <li>Obtain information on the presenting problem and related problems</li>
+          <li>Identify variables controlling or contributing to the problem</li>
+          <li>Determine client's goals and expectations for counselling</li>
+          <li>Gather baseline data to evaluate client progress and treatment effects</li>
+          <li>Educate and motivate the client toward therapeutic change</li>
+          <li>Plan effective treatment interventions: "What treatment, by whom, is most effective for this individual, with that problem, under these circumstances?"</li>
+        </ol>
+        <div class="answer-head">Methods of Assessment</div>
+        <p>Standardised tests, diagnostic interviews, projective measures, questionnaires, behavioural observation, reports by significant others, mental status examinations, checklists.</p>
+        <div class="answer-head">Mental Status Examination (MSE)</div>
+        <p>An increasingly used format for organising observations (objective) and client-provided data (subjective). Especially used when assessment, diagnosis, and treatment of mental disorder is required.</p>
+        <p>MSE is organised under 6 categories:</p>
+        <ul>
+          <li><strong>Appearance, Attitude, Activity</strong> — physical characteristics, approach to interview, motor movement</li>
+          <li><strong>Mood and Affect</strong> — internal feeling state vs outward emotional expression</li>
+          <li><strong>Speech and Language</strong> — ability to express and comprehend</li>
+          <li><strong>Thought Process, Content & Perception</strong> — organisation of thought, delusions, hallucinations, phobias</li>
+          <li><strong>Cognition</strong> — reasoning, logic, intellect, memory</li>
+          <li><strong>Insight and Judgment</strong> — awareness of personality traits, ability to consider long-term outcomes</li>
+        </ul>
+        <div class="hint-box">MSE mnemonic: <strong>A-M-S-T-C-I</strong> (Appearance, Mood, Speech, Thought, Cognition, Insight)</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">10</div>
+        <div class="q-text">Discuss the problems and potential of using tests in counselling and the history of testing.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Brief History</div>
+        <ul>
+          <li>Late 19th century: Study of individual differences</li>
+          <li>Frank Parsons (1909): Vocational guidance should be based on formal assessment</li>
+          <li>WWI: Army Alpha (verbal) & Beta (non-verbal) intelligence tests — led by Arthur Otis & Robert Yerkes; built on work of Binet, Galton, Spearman, Cattell</li>
+          <li>1930s Great Depression: Vocational testing emphasis; University of Minnesota</li>
+          <li>1957 Sputnik: NDEA passed — funded testing to identify scientific talent</li>
+          <li>1970s–80s: NEA called for moratorium on standardised testing; growing criticism of cultural bias</li>
+          <li>1990s: Expanded use in schools — achievement, career inventories, substance screening</li>
+        </ul>
+        <div class="answer-head">Problems / Limitations of Tests</div>
+        <ul>
+          <li>Encourages client dependency on external sources</li>
+          <li>Test data may prejudice the counsellor's view of the client</li>
+          <li>Cultural bias — discriminatory against minorities; norms based on majority populations</li>
+          <li>May measure irrelevant skills; obscure talent</li>
+          <li>Can be faked; invade privacy; used mechanically</li>
+          <li>Foster undesirable competition</li>
+          <li>Used for prediction/control rather than self-exploration</li>
+        </ul>
+        <div class="answer-head">Potential / Benefits of Tests</div>
+        <ul>
+          <li>Help clients gain self-understanding</li>
+          <li>Help counsellors determine if client's needs are within their expertise</li>
+          <li>Help counsellors understand clients better</li>
+          <li>Help determine appropriate counselling methods</li>
+          <li>Predict future performance in select areas</li>
+          <li>Stimulate new interests in clients</li>
+          <li>Evaluate outcome of counselling efforts</li>
+        </ul>
+        <div class="hint-box">Problems are mostly about misuse, bias, and dependency. Potential is about decision-making, self-understanding, and guidance. A balanced answer addresses both.</div>
+      </div>
+    </div>
+
+    <div class="q-card m10-card" data-unit="u4">
+      <div class="q-header" onclick="toggleQ(this)">
+        <div class="q-num">11</div>
+        <div class="q-text">Describe the MBTI and MMPI-2 in detail — their purpose, structure, and use in counselling.</div>
+        <div class="q-tag m10">10 marks</div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="a-divider"></div>
+        <div class="answer-head">Myers-Briggs Type Indicator (MBTI)</div>
+        <p>Based on <strong>Carl Jung's theory</strong> of psychological type. Widely used in career counselling, marital/family therapy, and team building.</p>
+        <p>Contains <strong>166 two-choice items</strong> about preferences and inclinations.</p>
+        <p>Yields <strong>four bipolar indexes</strong>:</p>
+        <ul>
+          <li><strong>EI</strong> — Extroversion vs Introversion: direction of perception and judgment (outer vs inner world)</li>
+          <li><strong>SN</strong> — Sensing vs Intuition: preferred form of perception</li>
+          <li><strong>TF</strong> — Thinking vs Feeling: type of judgment trusted in decisions</li>
+          <li><strong>JP</strong> — Judgment vs Perception: whether to deal with the world in judgment or perceptual attitude</li>
+        </ul>
+        <p>These result in <strong>16 possible personality types</strong>. Provides constructive info on how clients perceive and interact with their environment.</p>
+        <p>Alternatives: Keirsey Temperament Sorter, Personal Preferences Self-Description Questionnaire (PPSDQ).</p>
+        <div class="answer-head">Minnesota Multiphasic Personality Inventory-2 (MMPI-2)</div>
+        <p>Revision of the original MMPI. <strong>Most widely used psychological test in the world.</strong></p>
+        <p>Contains <strong>10 clinical scales:</strong> Hypochondriasis (Hs), Depression (D), Hysteria (Hy), Psychopathic Deviate (Pd), Masculinity-Femininity (Mf), Paranoia (Pa), Psychasthenia (Pt), Schizophrenia (Sc), Hypomania (Ma), Social Introversion (Si).</p>
+        <p>Three <strong>validity scales:</strong></p>
+        <ul>
+          <li><strong>L (Lie)</strong> — detecting naive defensiveness</li>
+          <li><strong>F (Infrequency)</strong> — detecting unusual or random responding</li>
+          <li><strong>K (Correction)</strong> — detecting more subtle defensiveness</li>
+        </ul>
+        <p>Able to discern anger, alienation, Type A behaviour, marital distress. Type of validity: <strong>concurrent validity.</strong> Requires extensive training and experience for accurate use.</p>
+        <div class="hint-box">For exams: MBTI = Jung, 4 indexes, 16 types; MMPI-2 = most widely used, 10 clinical + 3 validity scales, concurrent validity.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+
+<script>
+  // Toggle single question
+  function toggleQ(headerEl) {
+    const card = headerEl.closest('.q-card');
+    const wasOpen = card.classList.contains('open');
+    card.classList.toggle('open');
+    updateProgress(card.dataset.unit);
+  }
+
+  // Update progress bar for a unit
+  function updateProgress(unitId) {
+    const cards = document.querySelectorAll(`[data-unit="${unitId}"]`);
+    const opened = document.querySelectorAll(`[data-unit="${unitId}"].open`);
+    const total = cards.length;
+    const count = opened.length;
+    const pct = total ? (count / total * 100) : 0;
+    const bar = document.getElementById(`${unitId}-prog-bar`);
+    const txt = document.getElementById(`${unitId}-prog-text`);
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = `${count} / ${total} revealed`;
+  }
+
+  // Expand all in unit
+  function expandAll(unitId) {
+    const cards = document.querySelectorAll(`[data-unit="${unitId}"]`);
+    const anyOpen = document.querySelector(`[data-unit="${unitId}"].open`);
+    cards.forEach(card => {
+      if (anyOpen) {
+        card.classList.remove('open');
+      } else {
+        card.classList.add('open');
+      }
+    });
+    const btn = document.querySelector(`#${unitId} .expand-btn`);
+    if (btn) btn.textContent = anyOpen ? 'Reveal All' : 'Collapse All';
+    updateProgress(unitId);
+  }
+
+  // Tab switching
+  function showUnit(unitId) {
+    document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.unit-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(unitId).classList.add('active');
+    const tabs = document.querySelectorAll('.unit-tab');
+    const map = { u1: 0, u2: 1, u3: 2, u4: 3 };
+    tabs[map[unitId]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
